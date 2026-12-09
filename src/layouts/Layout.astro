@@ -24,7 +24,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <body>
     <header class="site-header wrap">
       <a class="site-name" href="/">blog.shakhmatov.com</a>
-      <nav aria-label="Основная навигация"><a href="/#posts">Записи</a></nav>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="/#posts">Записи</a>
+        <a href="/cv/">CV</a>
+      </nav>
     </header>
     <main>
       <slot />

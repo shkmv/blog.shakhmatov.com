@@ -38,3 +38,20 @@ content:
       - name: body
         label: Текст
         type: rich-text
+
+  - name: cv
+    label: Резюме
+    type: file
+    path: src/content/cv.md
+    fields:
+      - name: title
+        label: Заголовок
+        type: string
+        required: true
+      - name: description
+        label: Краткое описание
+        type: text
+        required: true
+      - name: body
+        label: Текст резюме
+        type: rich-text
