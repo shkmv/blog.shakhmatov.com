@@ -1,0 +1,106 @@
+/* Hallmark · v2.0.0 · genre: editorial · theme: Carnival, pressroom · shape: Letter · hero: Banner · signature: masthead set on amber stock */
+/* Hallmark · pre-emit critique: P3 H5 E4 S3 R5 V4 · kept the journal masthead and date-aligned index as the only compositions */
+/* Hallmark · waive 77 · the archive has one published entry · the journal index grows as its author publishes new entries */
+/* Hallmark · waive 79 · one short article under its compact heading · the article uses a reading column and begins immediately after its title and date */
+/* Hallmark · finish-review: in-thread · raised the index heading to distinguish it from entry titles */
+
+:root {
+  --paper: #ece8de;
+  --ink: #272622;
+  --muted: #574f43;
+  --accent: #eabe51;
+  --rule: #74634d;
+  --focus: #173754;
+  --font-ui: system-ui, sans-serif;
+  --font-reading: Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.55 var(--font-ui);
+}
+
+a { color: inherit; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 0.13em; }
+a:active { color: var(--focus); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+
+h1, h2, h3 {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: break-word;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+p { margin: 0; }
+
+.wrap {
+  width: min(100% - clamp(2rem, 8vw, 8rem), 66rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  min-height: 4.25rem;
+  padding-block: 0.75rem;
+}
+
+.site-name { font-weight: 700; text-decoration: none; }
+.site-name:hover { text-decoration: underline; }
+
+.masthead {
+  padding-block: clamp(2.25rem, 7vw, 6rem);
+  background: var(--accent);
+  border-block: 1px solid var(--ink);
+}
+
+.masthead h1 {
+  font-size: clamp(2.6rem, 7vw, 6.2rem);
+  font-weight: 800;
+  letter-spacing: -0.065em;
+}
+
+.masthead p { margin-top: 0.8rem; font-size: clamp(1rem, 2vw, 1.3rem); }
+.post-index, .post { padding-block: clamp(2rem, 5vw, 4rem); }
+.post-index h2 { margin-bottom: 1.2rem; font-size: clamp(1.7rem, 4vw, 2.5rem); }
+.post-list { margin: 0; padding: 0; list-style: none; }
+
+.post-list li {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 0.5rem 1.5rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.post-list h3 { font-size: 1.65rem; }
+.post-list p { margin-top: 0.4rem; color: var(--muted); overflow-wrap: anywhere; }
+time { color: var(--muted); }
+
+.post { max-width: 46rem; }
+.post-heading { padding-bottom: 1.2rem; border-bottom: 1px solid var(--rule); }
+.post-heading h1 { margin-bottom: 0.75rem; font-size: clamp(2rem, 6vw, 4rem); }
+
+.prose {
+  margin-block: 1.7rem 2.5rem;
+  font: 1.16rem/1.7 var(--font-reading);
+  overflow-wrap: anywhere;
+}
+
+.prose > * + * { margin-top: 1em; }
+.prose img { max-width: 100%; height: auto; }
+.prose pre { overflow-x: auto; padding: 1rem; }
+
+@media (max-width: 36rem) {
+  .post-list li { grid-template-columns: minmax(0, 1fr); }
+}

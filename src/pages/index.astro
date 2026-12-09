@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+
+const posts = await getCollection('posts', ({ data }) => !data.draft);
+posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const dateFormat = new Intl.DateTimeFormat('ru', { dateStyle: 'long', timeZone: 'UTC' });
+---
+
+<Layout title="Блог Шахматова" description="Личные заметки и статьи Шахматова.">
+  <div class="masthead">
+    <div class="wrap">
+      <h1>Блог Шахматова</h1>
+      <p>Личные заметки и статьи.</p>
+    </div>
+  </div>
+  <section id="posts" class="wrap post-index" aria-labelledby="posts-title">
+    <h2 id="posts-title">Записи</h2>
+    {posts.length === 0 ? <p>Записей пока нет.</p> : (
+      <ul class="post-list">
+        {posts.map(({ id, data }) => (
+          <li>
+            <time datetime={data.date.toISOString().slice(0, 10)}>{dateFormat.format(data.date)}</time>
+            <div>
+              <h3><a href={`/posts/${id}/`}>{data.title}</a></h3>
+              <p>{data.description}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+</Layout>

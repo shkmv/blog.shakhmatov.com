@@ -1,0 +1,40 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: posts
+    label: Записи
+    type: collection
+    path: src/content/posts
+    filename:
+      template: '{primary}.md'
+      field: create
+    view:
+      fields: [title, date, draft]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Заголовок
+        type: string
+        required: true
+      - name: description
+        label: Краткое описание
+        type: text
+        required: true
+      - name: date
+        label: Дата публикации
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: draft
+        label: Черновик
+        type: boolean
+        default: true
+        description: Черновик скрыт на сайте. Его исходный файл виден в публичном репозитории.
+      - name: body
+        label: Текст
+        type: rich-text
