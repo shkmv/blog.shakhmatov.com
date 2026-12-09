@@ -17,7 +17,7 @@ const { title, description, date } = post.data;
 const dateFormat = new Intl.DateTimeFormat('ru', { dateStyle: 'long', timeZone: 'UTC' });
 ---
 
-<Layout title={`${title} | Блог Шахматова`} description={description}>
+<Layout title={title} description={description}>
   <article class="wrap post">
     <header class="post-heading">
       <h1>{title}</h1>
