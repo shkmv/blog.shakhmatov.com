@@ -28,18 +28,22 @@ const image = isDevelopmentProcess ? { src: `${coverDir}/article-cover.jpg`, alt
   <Fragment slot="head">
     {isDevelopmentProcess && <style is:inline set:html={developmentProcessStyles}></style>}
   </Fragment>
-  <article class="wrap post">
+  <article class="post container">
     <header class="post-heading">
-      <h1>{title}</h1>
-      <time datetime={publishedTime.slice(0, 10)}>{dateFormat.format(date)}</time>
-      {tags.length > 0 && <ul class="post-tags" aria-label="Теги" role="list">{tags.map((tag) => <li>{tag}</li>)}</ul>}
+      <div class="post-title">
+        <h1>{title}</h1>
+        <div class="post-meta">
+          <time datetime={publishedTime.slice(0, 10)}>{dateFormat.format(date)}</time>
+          {tags.length > 0 && <ul class="post-tags" aria-label="Теги" role="list">{tags.map((tag) => <li>{tag}</li>)}</ul>}
+        </div>
+      </div>
+      {isDevelopmentProcess && <img id="article-cover" class="post-cover" src={`${coverDir}/article-cover.svg`} alt={coverAlt} width="1600" height="900" fetchpriority="high" />}
     </header>
-    {isDevelopmentProcess ? (
-      <Fragment>
-        <img id="article-cover" class="post-cover" src={`${coverDir}/article-cover.svg`} alt={coverAlt} width="1600" height="900" fetchpriority="high" />
+    <div class="post-body">
+      {isDevelopmentProcess ? (
         <DevelopmentProcessArticle><Content /></DevelopmentProcessArticle>
-      </Fragment>
-    ) : <div class="prose"><Content /></div>}
-    <a href="/#posts">Все записи</a>
+      ) : <div class="prose"><Content /></div>}
+      <a class="post-back" href="/#posts">Все записи</a>
+    </div>
   </article>
 </Layout>

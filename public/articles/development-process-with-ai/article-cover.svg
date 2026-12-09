@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
   <title id="title">Три вопроса перед началом работы</title>
   <desc id="desc">Три линии проходят через две точки согласования и сходятся в один маршрут поставки.</desc>
-  <rect width="1600" height="900" fill="#ece8de"/>
-  <path d="M0 105H1600M0 795H1600M112 0V900M1488 0V900" fill="none" stroke="#74634d" stroke-opacity=".48" stroke-width="2"/>
-  <path d="M200 202H1400M200 450H1400M200 698H1400M360 162V738M620 162V738M880 162V738M1140 162V738M1400 162V738" fill="none" stroke="#74634d" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 13"/>
-  <path d="M620 105H1488V795H620Z" fill="none" stroke="#74634d" stroke-opacity=".42" stroke-width="2"/>
-  <path d="M232 202H409L529 326H620L744 450H1400M232 450H409L529 326M232 698H496L744 450" fill="none" stroke="#272622" stroke-width="9" stroke-linejoin="miter"/>
-  <path d="M888 450L1008 326H1228" fill="none" stroke="#74634d" stroke-width="3" stroke-dasharray="8 12"/>
-  <rect x="560" y="266" width="120" height="120" fill="#eabe51" stroke="#272622" stroke-width="4"/>
-  <rect x="678" y="384" width="132" height="132" fill="#eabe51" stroke="#272622" stroke-width="4"/>
-  <path d="M598 326H642M620 304V348M722 450H766M744 428V472" fill="none" stroke="#272622" stroke-width="6"/>
-  <path d="M232 182V222M232 430V470M232 678V718M1045 432V468M1170 432V468M1295 432V468" stroke="#272622" stroke-width="7"/>
-  <path d="M1400 420V480" stroke="#272622" stroke-width="12"/>
-  <path d="M112 105H1488M112 795H1488" stroke="#272622" stroke-width="4"/>
+  <rect width="1600" height="900" fill="#e5eaef"/>
+  <path d="M0 105H1600M0 795H1600M112 0V900M1488 0V900" fill="none" stroke="#2b343b" stroke-opacity=".48" stroke-width="2"/>
+  <path d="M200 202H1400M200 450H1400M200 698H1400M360 162V738M620 162V738M880 162V738M1140 162V738M1400 162V738" fill="none" stroke="#2b343b" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 13"/>
+  <path d="M620 105H1488V795H620Z" fill="none" stroke="#2b343b" stroke-opacity=".42" stroke-width="2"/>
+  <path d="M232 202H409L529 326H620L744 450H1400M232 450H409L529 326M232 698H496L744 450" fill="none" stroke="#060e15" stroke-width="9" stroke-linejoin="miter"/>
+  <path d="M888 450L1008 326H1228" fill="none" stroke="#2b343b" stroke-width="3" stroke-dasharray="8 12"/>
+  <rect x="560" y="266" width="120" height="120" fill="#970d63" stroke="#970d63" stroke-width="4"/>
+  <rect x="678" y="384" width="132" height="132" fill="#970d63" stroke="#970d63" stroke-width="4"/>
+  <path d="M598 326H642M620 304V348M722 450H766M744 428V472" fill="none" stroke="#f2f6f9" stroke-width="6"/>
+  <path d="M232 182V222M232 430V470M232 678V718M1045 432V468M1170 432V468M1295 432V468" stroke="#060e15" stroke-width="7"/>
+  <path d="M1400 420V480" stroke="#060e15" stroke-width="12"/>
+  <path d="M112 105H1488M112 795H1488" stroke="#060e15" stroke-width="4"/>
 </svg>

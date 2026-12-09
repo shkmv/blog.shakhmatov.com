@@ -6,10 +6,12 @@ const { title, description } = frontmatter;
 ---
 
 <Layout title={title} description={description}>
-  <article class="wrap post">
+  <article class="post container">
     <header class="post-heading">
       <h1>{title}</h1>
     </header>
-    <div class="prose"><Content /></div>
+    <div class="post-body">
+      <div class="prose"><Content /></div>
+    </div>
   </article>
 </Layout>

@@ -8,26 +8,26 @@ const dateFormat = new Intl.DateTimeFormat('ru', { dateStyle: 'long', timeZone: 
 ---
 
 <Layout description="Личные заметки и статьи Шахматова.">
-  <div class="masthead">
-    <div class="wrap">
+  <div class="home home-hero container">
+    <div class="home-intro">
       <h1>A.Shakhmatov</h1>
-      <p>Личные заметки и статьи.</p>
+      <p class="lead">Личные заметки и статьи.</p>
     </div>
+    <section id="posts" class="sheet post-index" aria-labelledby="posts-title">
+      <h2 id="posts-title">Записи</h2>
+      {posts.length === 0 ? <p>Записей пока нет.</p> : (
+        <ul class="post-list">
+          {posts.map(({ id, data }) => (
+            <li>
+              <time datetime={data.date.toISOString().slice(0, 10)}>{dateFormat.format(data.date)}</time>
+              <div>
+                <h3><a href={`/posts/${id}/`}>{data.title}</a></h3>
+                <p>{data.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   </div>
-  <section id="posts" class="wrap post-index" aria-labelledby="posts-title">
-    <h2 id="posts-title">Записи</h2>
-    {posts.length === 0 ? <p>Записей пока нет.</p> : (
-      <ul class="post-list">
-        {posts.map(({ id, data }) => (
-          <li>
-            <time datetime={data.date.toISOString().slice(0, 10)}>{dateFormat.format(data.date)}</time>
-            <div>
-              <h3><a href={`/posts/${id}/`}>{data.title}</a></h3>
-              <p>{data.description}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
-    )}
-  </section>
 </Layout>
