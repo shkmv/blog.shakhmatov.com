@@ -2,6 +2,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import DevelopmentProcessArticle from '../../components/development-process/ArticleBody.astro';
+import developmentProcessStyles from '../../components/development-process/figures.css?inline';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts', ({ data }) => !data.draft);
@@ -24,6 +25,9 @@ const image = isDevelopmentProcess ? { src: `${coverDir}/article-cover.jpg`, alt
 ---
 
 <Layout title={title} seoTitle={seoTitle} description={description} image={image} article={{ publishedTime, tags }}>
+  <Fragment slot="head">
+    {isDevelopmentProcess && <style is:inline set:html={developmentProcessStyles}></style>}
+  </Fragment>
   <article class="wrap post">
     <header class="post-heading">
       <h1>{title}</h1>

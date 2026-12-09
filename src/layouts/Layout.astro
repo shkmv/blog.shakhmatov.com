@@ -41,6 +41,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       </Fragment>
     )}
     <link rel="canonical" href={canonical} />
+    <slot name="head" />
   </head>
   <body>
     <header class="site-header wrap">
