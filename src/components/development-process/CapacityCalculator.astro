@@ -1,0 +1,55 @@
+<figure id="capacity-calculator" class="process-figure" aria-labelledby="capacity-caption">
+  <figcaption id="capacity-caption">
+    <strong>Калькулятор инженерного резерва</strong>
+    <span>Демонстрационные данные</span>
+  </figcaption>
+  <form aria-labelledby="capacity-caption">
+    <fieldset disabled aria-label="Параметры резерва">
+      <label>Мощность команды, чел.-дн.<input name="capacity" type="number" min="0" step="any" value="50" required /></label>
+      <label>Доля резерва, %<input name="reserve" type="number" min="0" max="100" step="any" value="20" required /></label>
+      <label>Уже потрачено, чел.-дн.<input name="spent" type="number" min="0" step="any" value="7" required /></label>
+      <label>Новая задача, чел.-дн.<input name="incoming" type="number" min="0" step="any" value="6" required /></label>
+    </fieldset>
+    <div class="capacity-result" aria-live="polite" aria-atomic="true">
+      <dl>
+        <div><dt>Резерв, чел.-дн.</dt><dd><output name="budget">10</output></dd></div>
+        <div><dt>Остаток до новой задачи, чел.-дн.</dt><dd><output name="before">3</output></dd></div>
+        <div><dt>После новой задачи</dt><dd><output name="after">Дефицит 3 чел.-дн.</output></dd></div>
+      </dl>
+      <p class="figure-note" data-invalid hidden>Введите неотрицательные числа и долю резерва от 0 до 100%.</p>
+    </div>
+  </form>
+  <noscript><p class="figure-note">Показан расчёт из статьи. Для изменения значений нужен JavaScript.</p></noscript>
+</figure>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#capacity-calculator form');
+  if (form) {
+    const fieldset = form.querySelector('fieldset')!;
+    const [capacity, reserve, spent, incoming] = Array.from(form.querySelectorAll('input'));
+    const [budget, before, after] = Array.from(form.querySelectorAll('output'));
+    const results = form.querySelector('dl')!;
+    const invalid = form.querySelector<HTMLElement>('[data-invalid]')!;
+    const format = new Intl.NumberFormat('ru', { maximumFractionDigits: 2 });
+
+    function update() {
+      const reservedDays = capacity.valueAsNumber * (reserve.valueAsNumber / 100);
+      const remaining = reservedDays - spent.valueAsNumber;
+      const balance = remaining - incoming.valueAsNumber;
+      const valid = form!.checkValidity() && Number.isFinite(balance);
+      invalid.hidden = valid;
+      results.hidden = !valid;
+      if (!valid) return;
+
+      budget.value = format.format(reservedDays);
+      before.value = format.format(remaining);
+      const shownBalance = format.format(Math.abs(balance));
+      after.value = shownBalance === '0' ? 'Резерв исчерпан' : `${balance < 0 ? 'Дефицит' : 'Остаток'} ${shownBalance} чел.-дн.`;
+    }
+
+    fieldset.disabled = false;
+    form.addEventListener('submit', (event) => event.preventDefault());
+    form.addEventListener('input', update);
+    update();
+  }
+</script>

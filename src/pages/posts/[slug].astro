@@ -1,6 +1,7 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import DevelopmentProcessArticle from '../../components/development-process/ArticleBody.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts', ({ data }) => !data.draft);
@@ -13,17 +14,28 @@ interface Props {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
-const { title, description, date } = post.data;
+const { title, seoTitle, description, date, tags } = post.data;
 const dateFormat = new Intl.DateTimeFormat('ru', { dateStyle: 'long', timeZone: 'UTC' });
+const publishedTime = date.toISOString();
+const isDevelopmentProcess = post.id === 'development-process-with-ai';
+const coverDir = '/articles/development-process-with-ai';
+const coverAlt = 'Три линии проходят через две точки согласования и сходятся в один маршрут поставки.';
+const image = isDevelopmentProcess ? { src: `${coverDir}/article-cover.jpg`, alt: coverAlt, width: 1200, height: 630 } : undefined;
 ---
 
-<Layout title={title} description={description}>
+<Layout title={title} seoTitle={seoTitle} description={description} image={image} article={{ publishedTime, tags }}>
   <article class="wrap post">
     <header class="post-heading">
       <h1>{title}</h1>
-      <time datetime={date.toISOString().slice(0, 10)}>{dateFormat.format(date)}</time>
+      <time datetime={publishedTime.slice(0, 10)}>{dateFormat.format(date)}</time>
+      {tags.length > 0 && <ul class="post-tags" aria-label="Теги" role="list">{tags.map((tag) => <li>{tag}</li>)}</ul>}
     </header>
-    <div class="prose"><Content /></div>
+    {isDevelopmentProcess ? (
+      <Fragment>
+        <img id="article-cover" class="post-cover" src={`${coverDir}/article-cover.svg`} alt={coverAlt} width="1600" height="900" fetchpriority="high" />
+        <DevelopmentProcessArticle><Content /></DevelopmentProcessArticle>
+      </Fragment>
+    ) : <div class="prose"><Content /></div>}
     <a href="/#posts">Все записи</a>
   </article>
 </Layout>

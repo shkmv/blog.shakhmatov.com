@@ -1,0 +1,28 @@
+---
+import CapacityCalculator from './CapacityCalculator.astro';
+import Figures from './Figures.astro';
+import './figures.css';
+
+const figures = [
+  'development-flow',
+  'delivery-tradeoff',
+  'capacity-calculator',
+  'delivery-transparency',
+  'ai-development-flow',
+  'ai-time-saving',
+];
+
+// Pages CMS сохраняет эти Markdown-комментарии при редактировании записи.
+const body = await Astro.slots.render('default');
+const parts = body.split(new RegExp(`<!--\\s*(${figures.join('|')})\\s*-->`, 'g'));
+const markers = parts.filter((_, index) => index % 2 === 1);
+if (markers.length !== figures.length || new Set(markers).size !== figures.length) {
+  throw new Error('Each development process figure needs exactly one marker in the Markdown article.');
+}
+---
+
+<div class="prose process-article">
+  {parts.map((part, index) => index % 2 === 0
+    ? <Fragment set:html={part} />
+    : part === 'capacity-calculator' ? <CapacityCalculator /> : <Figures name={part} />)}
+</div>

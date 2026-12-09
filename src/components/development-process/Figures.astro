@@ -1,0 +1,167 @@
+---
+interface Props { name: string; }
+
+const { name } = Astro.props;
+const titles: Record<string, string> = {
+  'development-flow': 'От трёх вопросов до релиза',
+  'delivery-tradeoff': 'Срок и объём на Kick-off',
+  'delivery-transparency': 'Сроки и внеплановая нагрузка',
+  'ai-development-flow': 'Люди и ИИ-агент по этапам работы',
+  'ai-time-saving': 'Трудозатраты на один отчёт',
+};
+
+const milestones = [
+  { label: 'Желаемый срок бизнеса', day: 10 },
+  { label: 'Первоначальный срок', day: 12 },
+  { label: 'Актуальный согласованный срок', day: 15 },
+  { label: 'Прогноз команды', day: 16 },
+];
+
+const lanes = [
+  ['До груминга', 'Готовят постановку и решают, что уточнить.', 'Находит связанные задачи и пробелы в требованиях.'],
+  ['Проработка', 'Выбирают решение и планируют реализацию.', 'Ищет зависимости и помогает сравнить варианты.'],
+  ['Kick-off', 'Согласуют объём, исполнителей и срок.', 'Проверяет готовность к началу работ.'],
+  ['Разработка', 'Пишут код, принимают решения и снимают блокировки.', 'Собирает статусы и показывает влияние срочных задач.'],
+  ['Релиз и оценка', 'Подтверждают готовность и оценивают эффект.', 'Помогает разобрать тесты, дефекты и бизнес-показатели.'],
+];
+
+const timeRows = [
+  { label: 'Раньше, работа сотрудника', minutes: 120, kind: 'bar-ink' },
+  { label: 'С агентом, работа сотрудника', minutes: 20, kind: 'bar-accent' },
+  { label: 'Работа агента', minutes: 10, kind: 'bar-outline' },
+];
+---
+
+<figure id={name} class="process-figure" aria-labelledby={`${name}-caption`}>
+  <figcaption id={`${name}-caption`}>
+    <strong>{titles[name]}</strong>
+    {name === 'ai-development-flow' && <span>Сценарий из статьи</span>}
+    {!['development-flow', 'ai-development-flow'].includes(name) && <span>Демонстрационные данные</span>}
+  </figcaption>
+
+  {name === 'development-flow' && (
+    <svg class="flow-diagram" viewBox="0 0 428 249" width="428" height="249" role="img" aria-labelledby="flow-title flow-desc">
+      <title id="flow-title">Путь задачи от трёх вопросов до релиза</title>
+      <desc id="flow-desc">Продукт и бизнес отвечают на вопросы о задаче и сроке, затем передают задачу на груминге. Разработка прорабатывает решение и исполнителей. На Kick-off участники согласуют план, по которому следуют разработка, демо, приёмка и релиз.</desc>
+      <defs>
+        <marker id="flow-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+          <path class="svg-ink" d="M0 0L8 4L0 8Z" />
+        </marker>
+      </defs>
+      <g class="svg-connector">
+        <path d="M66 42V54H214V42M140 54V69M361 42V69" />
+        <path d="M140 103V126M361 103V126" />
+        <path d="M207 143H287" marker-end="url(#flow-arrow)" />
+        <path d="M357 160V180H51V199" marker-end="url(#flow-arrow)" />
+        <path d="M51 207H384" marker-end="url(#flow-arrow)" />
+      </g>
+      <g class="svg-frame">
+        <rect x="1" y="6" width="130" height="36" />
+        <rect x="149" y="6" width="130" height="36" />
+        <rect x="296" y="6" width="131" height="36" />
+        <rect x="24" y="69" width="232" height="34" />
+        <rect x="294" y="69" width="133" height="34" />
+      </g>
+      <g class="svg-accent-frame">
+        <rect x="73" y="126" width="134" height="34" />
+        <rect x="287" y="126" width="140" height="34" />
+      </g>
+      <g class="svg-ink">
+        <circle cx="51" cy="207" r="4" />
+        <circle cx="166" cy="207" r="4" />
+        <circle cx="275" cy="207" r="4" />
+        <circle cx="384" cy="207" r="4" />
+      </g>
+      <g class="svg-label" text-anchor="middle">
+        <text x="66" y="28">Что делаем?</text>
+        <text x="214" y="28">Когда нужно?</text>
+        <text x="361" y="28">Как и кто?</text>
+        <text x="140" y="91">Продукт и бизнес</text>
+        <text x="361" y="91">Разработка</text>
+        <text x="140" y="148">Груминг</text>
+        <text x="357" y="148">Kick-off</text>
+        <text x="247" y="134" class="svg-detail">Проработка</text>
+        <text x="51" y="235">Разработка</text>
+        <text x="166" y="235">Демо</text>
+        <text x="275" y="235">Приёмка</text>
+        <text x="384" y="235">Релиз</text>
+      </g>
+    </svg>
+  )}
+
+  {name === 'delivery-tradeoff' && (
+    <div class="figure-chart" role="group" aria-label="Сравнение сроков в рабочих днях">
+      <div class="chart-axis" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span></div>
+      <div class="bar-row">
+        <p>Основные сценарии <strong>10 раб. дней</strong></p>
+        <div class="bar-track" aria-hidden="true"><span class="bar-accent" style="--bar-size: 66.67%"></span></div>
+      </div>
+      <div class="bar-row">
+        <p>Полный объём <strong>15 раб. дней</strong></p>
+        <div class="bar-track" aria-hidden="true">
+          <span class="bar-accent" style="--bar-size: 66.67%"></span><span class="bar-outline" style="--bar-size: 33.33%"></span>
+        </div>
+      </div>
+      <p class="figure-note">Если срок в десять рабочих дней сохраняется, оставшийся объём можно перенести.</p>
+    </div>
+  )}
+
+  {name === 'delivery-transparency' && (
+    <div class="transparency-grid">
+      <section aria-labelledby="dates-heading">
+        <h3 id="dates-heading">Четыре даты поставки</h3>
+        <ul class="date-tracks" role="list">
+          {milestones.map(({ label, day }) => (
+            <li>
+              <span>{label}</span>
+              <span class="date-track" style={`--point: ${(day / 16) * 100}%`} aria-hidden="true"></span>
+              <strong>День {day}</strong>
+            </li>
+          ))}
+        </ul>
+        <p class="figure-note">Рабочие дни от начала периода.</p>
+      </section>
+      <section class="figure-chart" aria-labelledby="load-heading">
+        <h3 id="load-heading">Внеплановая нагрузка</h3>
+        <div class="chart-axis" aria-hidden="true"><span>0%</span><span>10%</span><span>20%</span><span>30%</span></div>
+        <div class="bar-row">
+          <p>Уже потрачено <strong>14%</strong></p>
+          <div class="bar-track bar-with-reference" aria-hidden="true"><span class="bar-ink" style="--bar-size: 46.67%"></span></div>
+        </div>
+        <div class="bar-row">
+          <p>Если взять новую задачу <strong>26%</strong></p>
+          <div class="bar-track bar-with-reference" aria-hidden="true"><span class="bar-accent" style="--bar-size: 86.67%"></span></div>
+        </div>
+        <p class="figure-note">Пунктир показывает резерв 20%. При мощности 50 чел.-дн. потрачено 7, новая задача требует ещё 6.</p>
+      </section>
+    </div>
+  )}
+
+  {name === 'ai-development-flow' && (
+    <div class="swimlanes">
+      <div class="swimlane-labels" aria-hidden="true"><span>Этап</span><span>Люди</span><span>ИИ-агент</span></div>
+      <ol class="swimlane-stages" role="list">
+        {lanes.map(([phase, people, agent]) => (
+          <li>
+            <strong>{phase}</strong>
+            <p><span class="swimlane-sr">Люди. </span>{people}</p>
+            <p><span class="swimlane-sr">ИИ-агент. </span>{agent}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )}
+
+  {name === 'ai-time-saving' && (
+    <div class="figure-chart" role="group" aria-label="Сравнение трудозатрат в минутах">
+      <div class="chart-axis" aria-hidden="true"><span>0</span><span>40</span><span>80</span><span>120</span></div>
+      {timeRows.map(({ label, minutes, kind }) => (
+        <div class="bar-row">
+          <p>{label} <strong>{minutes} мин</strong></p>
+          <div class="bar-track" aria-hidden="true"><span class={kind} style={`--bar-size: ${(minutes / 120) * 100}%`}></span></div>
+        </div>
+      ))}
+      <p class="figure-note">Экономия человеческого времени <strong>1 ч 40 мин</strong>. Расчёт учитывает постановку задачи, проверку и правки.</p>
+    </div>
+  )}
+</figure>

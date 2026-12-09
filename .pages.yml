@@ -24,6 +24,13 @@ content:
         label: Краткое описание
         type: text
         required: true
+      - name: seoTitle
+        label: SEO-заголовок
+        type: string
+      - name: tags
+        label: Теги
+        type: string
+        list: true
       - name: date
         label: Дата публикации
         type: date
@@ -38,6 +45,7 @@ content:
       - name: body
         label: Текст
         type: rich-text
+        description: В статьях со схемами комментарии Markdown отмечают места их вставки.
 
   - name: cv
     label: Резюме
