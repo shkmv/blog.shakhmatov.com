@@ -8,12 +8,12 @@ const dateFormat = new Intl.DateTimeFormat('ru', { dateStyle: 'long', timeZone: 
 ---
 
 <Layout description="Личные заметки и статьи Шахматова.">
-  <div class="home home-hero container">
+  <div class="home home-hero folio container">
     <div class="home-intro">
       <h1>A.Shakhmatov</h1>
       <p class="lead">Личные заметки и статьи.</p>
     </div>
-    <section id="posts" class="sheet post-index" aria-labelledby="posts-title">
+    <section id="posts" class="post-index" aria-labelledby="posts-title">
       <h2 id="posts-title">Записи</h2>
       {posts.length === 0 ? <p>Записей пока нет.</p> : (
         <ul class="post-list">

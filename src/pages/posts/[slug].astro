@@ -28,15 +28,13 @@ const image = isDevelopmentProcess ? { src: `${coverDir}/article-cover.jpg`, alt
   <Fragment slot="head">
     {isDevelopmentProcess && <style is:inline set:html={developmentProcessStyles}></style>}
   </Fragment>
-  <article class="post container">
+  <article class="post folio container">
     <header class="post-heading">
-      <div class="post-title">
-        <h1>{title}</h1>
-        <div class="post-meta">
-          <time datetime={publishedTime.slice(0, 10)}>{dateFormat.format(date)}</time>
-          {tags.length > 0 && <ul class="post-tags" aria-label="Теги" role="list">{tags.map((tag) => <li>{tag}</li>)}</ul>}
-        </div>
+      <div class="post-meta">
+        <time datetime={publishedTime.slice(0, 10)}>{dateFormat.format(date)}</time>
+        {tags.length > 0 && <ul class="post-tags" aria-label="Теги" role="list">{tags.map((tag) => <li>{tag}</li>)}</ul>}
       </div>
+      <h1>{title}</h1>
       {isDevelopmentProcess && <img id="article-cover" class="post-cover" src={`${coverDir}/article-cover.svg`} alt={coverAlt} width="1600" height="900" fetchpriority="high" />}
     </header>
     <div class="post-body">
