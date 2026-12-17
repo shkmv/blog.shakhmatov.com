@@ -1,9 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 
 const posts = await getCollection('posts', ({ data }) => !data.draft);
-posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || b.id.localeCompare(a.id));
 const dateFormat = new Intl.DateTimeFormat('ru', { dateStyle: 'long', timeZone: 'UTC' });
 ---
 
@@ -19,11 +20,16 @@ const dateFormat = new Intl.DateTimeFormat('ru', { dateStyle: 'long', timeZone: 
         <ul class="post-list">
           {posts.map(({ id, data }) => (
             <li>
-              <time datetime={data.date.toISOString().slice(0, 10)}>{dateFormat.format(data.date)}</time>
               <div>
+                <time datetime={data.date.toISOString().slice(0, 10)}>{dateFormat.format(data.date)}</time>
                 <h3><a href={`/posts/${id}/`}>{data.title}</a></h3>
                 <p>{data.description}</p>
               </div>
+              {data.cover ? (
+                <Image src={data.cover} width={1200} alt="" loading="eager" />
+              ) : id === 'development-process-with-ai' && (
+                <img src="/articles/development-process-with-ai/article-cover.svg" width="1600" height="900" alt="" />
+              )}
             </li>
           ))}
         </ul>

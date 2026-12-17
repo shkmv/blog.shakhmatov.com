@@ -1,18 +1,18 @@
-/* Hallmark · shape: Margins and intervals · genre: editorial · theme: custom · redesign: full · job: listen · idea: "the page is held by its margin: heads, dates and names sit in a left field, the text keeps one measure, and space between parts does the dividing" · vibe: "quiet indigo ink, wide intervals, one vermilion mark"
- * paper: oklch(96.5% 0.004 230), a cool unbleached white, not cream · accent: oklch(57% 0.19 33), vermilion, kept to marks · ink: oklch(31% 0.075 265), indigo instead of black · display: Spectral 300 · body: Spectral 400 · figures: JetBrains Mono · hero: the name set large on the measure, «Записи» in the margin beside the entries, the newest one under a vermilion rule (/); the title over the cover with its date in the margin (posts) · nav: on the page grid, wordmark in the margin · footer: colophon on the same grid · imagery: none, the article's own diagrams · signature: section heads living in the left margin beside the text they open
- * axes: light/roman-serif/chromatic-red · posture: full palette, indigo carries all text and rules, vermilion only marks the one thing to look at · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V5 · weakest: S, a margin column fits many blogs; made it this one by setting the article's own questions as the margin heads and its figures as the only things allowed past the measure */
-/* Hallmark · waive 77 · «Записи» holds two entries and «Резюме готовится» is one line · the index grows as new записи are published, nothing is padded */
-/* Hallmark · waive 79 · «Резюме готовится» is one line, and the blog cover sits under the heading · the cover follows the title and the page adds no copy to fill the fold */
-/* Hallmark · hero-review: fix · 5 findings · 5 resolved
- * finish-review: subagent · 8 findings · 8 resolved (vermilion held to one element a figure, dates in Spectral, the TL;DR head on the article's first screen, table capped with the figures, the hr an interval, footer rule on the text column, lede on the name's baseline, no dead paper at 375) · gap: none */
+/* Hallmark · shape: Index-First · genre: editorial · theme: brand · redesign: full · job: listen
+ * paper: oklch(96.5% 0.004 230) · accent: oklch(57% 0.19 33) · display: Spectral 400 · body: Spectral 400 · hero: masthead and illustrated index (/), split title and cover (posts), short letter (/cv/) · nav: edge-aligned · footer: ruled colophon · imagery: original article cover · signature: branching routes opposite the three questions
+ * axes: light/roman-serif/chromatic-red · posture: full palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: H, give the lead article its own spread below the name */
+/* Hallmark · waive 77 · Two published posts and a one-line CV · keep the index and short pages at their natural length. */
+/* Hallmark · waive 44c · The first story fits the fold and the article opens directly into prose · let the archive and reading column continue naturally. */
+/* Hallmark · waive 79 · The article text begins immediately below the cover and the CV is one sentence · preserve the reading order and short copy. */
+/* Hallmark · hero-review: fix · increased the mobile masthead · finish-review: in-thread · aligned the rules and rebalanced short pages */
 
 @import url("./fonts.css");
 @import url("./tokens.css");
 @import url("./base.css");
 
 body { display: flex; flex-direction: column; min-height: 100dvh; color: var(--color-ink); }
-main { flex: 1; }
+main { flex: 1; display: grid; align-items: center; grid-template-columns: minmax(0, 1fr); }
 h1, h2, h3 { color: var(--color-ink); font-weight: var(--display-weight); letter-spacing: var(--tracking-display); }
 
 a { text-decoration-color: var(--color-rule); text-decoration-thickness: 1px; text-underline-offset: 0.18em; transition: text-decoration-color var(--dur-short) var(--ease-out); }
@@ -23,87 +23,103 @@ a:active { color: var(--color-accent-2); }
 .skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
 .skip:focus-visible { top: var(--space-md); }
 
-/* the page grid: a margin field, one measure, and room to its right */
-.folio { display: grid; grid-template-columns: [margin] minmax(0, 15rem) [text] minmax(0, 42rem) [wide] minmax(0, 1fr); column-gap: var(--space-3xl); }
-
-/* chrome on the same grid */
-.site-header__inner, .site-footer__inner { align-items: center; }
-.site-header__inner { min-height: 88px; }
-.site-name { font: 600 var(--text-md)/1.2 var(--font-display); color: var(--color-ink); text-decoration: none; }
-.site-name:hover { text-decoration: underline; text-decoration-color: var(--color-accent); }
-.site-nav { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-xl); font-size: var(--text-md); }
-.site-nav a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; color: var(--color-ink); text-decoration: none; }
-.site-nav a:hover { text-decoration: underline; text-decoration-color: var(--color-accent); }
-.site-nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
-.site-footer { margin-top: var(--section-gap); }
-.site-footer__inner { padding-block: 0 var(--space-2xl); }
-.site-footer__inner > * { padding-top: var(--space-xl); }
-.site-footer__inner > nav { grid-column: text / -1; border-top: var(--rule-hair) solid var(--color-rule); }
-
-/* index: the name on the measure, «Записи» in the margin beside the entries it opens */
-.home { align-content: center; row-gap: var(--space-3xl); min-height: calc(100dvh - 89px); padding-block: var(--space-2xl) var(--space-3xl); }
-.home-intro { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: last baseline; }
-.home-intro h1 { grid-column: text / -1; grid-row: 1; font-size: var(--text-display); line-height: 1; }
-.home-intro .lead { grid-column: margin; grid-row: 1; font-size: var(--text-md); color: var(--color-muted); }
-.post-index { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: start; }
-.post-index > h2 { grid-column: margin; padding-top: var(--space-lg); font-size: var(--text-xl); line-height: 1.22; letter-spacing: 0; }
-.post-index > :not(h2) { grid-column: text / -1; }
+.site-header__inner, .site-footer__inner, .site-nav, .home-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.site-header__inner { min-height: 80px; }
+.site-name, .site-nav a, .post-back { display: inline-flex; align-items: center; min-height: 44px; }
+.site-name { font-weight: 600; gap: 0.5em; }
+.site-nav { gap: var(--space-lg); }
+.site-name, .site-nav a, .post-list a { text-decoration: none; }
+:is(.site-name, .site-nav a, .post-list a):hover, a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+}
+.site-footer { margin-top: var(--space-3xl); }
+.site-footer__inner { padding-block: var(--space-lg); color: var(--color-muted); }
+.site-header__inner, .site-footer__inner { position: relative; }
+.site-header__inner::after, .site-footer__inner::before {
+  content: "";
+  position: absolute;
+  inset-inline: var(--gutter);
+  border-top: 1px solid var(--color-rule);
+  top: 0;
+}
+.site-header__inner::after { top: 100%; border-color: var(--color-ink); }
+.home-intro { padding-block: var(--space-2xl); align-items: baseline; }
+.home-intro h1 { font-size: var(--text-display); line-height: 1; letter-spacing: -0.055em; }
+.home-intro .lead { font-size: var(--text-lead); }
+.post-index > h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  font-size: var(--text-xl);
+}
+.post-index > h2::after { content: ""; flex: 1; border-top: 1px solid var(--color-accent); }
 .post-list { margin: 0; padding: 0; list-style: none; }
-.post-list li { display: grid; gap: var(--space-sm); max-width: 54rem; padding-block: var(--space-lg) var(--space-2xl); border-top: var(--rule-hair) solid var(--color-rule); }
-/* the one vermilion mark on the index: the newest entry */
-.post-list li:first-child { border-top: 2px solid var(--color-accent); }
-.post-list h3 { max-width: 22ch; font-size: clamp(2rem, 3vw + 0.75rem, 3.5rem); line-height: 1.12; }
-.post-list h3 a { text-decoration: none; }
-.post-list h3 a:hover { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 1px; }
-.post-list p { max-width: 60ch; margin-top: var(--space-xs); color: var(--color-muted); }
-time { font: var(--text-sm)/1.4 var(--font-body); font-variant-numeric: lining-nums tabular-nums; color: var(--color-muted); }
-
-/* a post: the meta in the margin, the title on the measure */
-.post { padding-block: var(--space-2xl) 0; row-gap: var(--space-lg); }
-.post-heading { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: var(--space-lg); padding-bottom: var(--space-xl); }
-.post-meta { grid-column: margin; grid-row: 1; align-self: end; display: grid; gap: var(--space-sm); padding-bottom: var(--space-xs); }
-.post-heading h1 { grid-column: text / -1; grid-row: 1; max-width: 20ch; font-size: var(--text-display-s); line-height: 1.06; }
-.post-tags { display: grid; gap: var(--space-2xs); margin: 0; padding: 0; list-style: none; color: var(--color-muted); font-size: var(--text-sm); }
-.post-cover { grid-column: text; width: 100%; height: auto; }
-.post-body { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
-.post-body > * { grid-column: text; }
-.post-back { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--space-2xl); }
-
-/* the reading column; its heads hang in the margin beside what they open */
-.post-body > .prose { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: start; }
-.prose { font-size: 1.1875rem; line-height: 1.68; }
-.prose > * { grid-column: text; }
-.prose > * + * { margin-top: 1.1em; }
-/* a head spans the rows beside it, so a long one never opens a gap under a short paragraph */
-.prose > h2 { grid-column: margin; grid-row-end: span 4; margin-top: var(--space-3xl); padding-top: 0.2em; font-size: var(--text-xl); line-height: 1.22; letter-spacing: 0; }
-.prose > h2 + * { margin-top: var(--space-3xl); }
-.prose > h2:first-child, .prose > h2:first-child + * { margin-top: 0; }
-.prose strong { font-weight: 600; }
-.prose ul, .prose ol { margin-block: 0; padding-left: 1.1em; }
-.prose li + li { margin-top: 0.3em; }
-.prose li::marker { color: var(--color-muted); }
-/* the interval is the divider */
-.prose hr { height: 0; margin-block: var(--space-3xl) 0; border: 0; }
-.prose img { max-width: 100%; height: auto; }
-.prose pre { overflow-x: auto; padding: var(--space-md); background: var(--color-paper-2); font-family: var(--font-outlier); font-size: var(--text-sm); }
-
+.post-list li {
+  position: relative;
+  display: grid;
+  align-items: center;
+  gap: var(--gap-columns);
+  padding-block: var(--space-xl);
+}
+.post-list li + li { border-top: 1px solid var(--color-rule); }
+.post-list li:has(img) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.post-list h3 { margin-block: var(--space-sm); font-size: var(--text-section); line-height: 1.07; }
+.post-list a::after { content: ""; position: absolute; inset: 0; }
+.post-list p { max-width: 53ch; color: var(--color-ink-2); font-size: 1.125rem; }
+time { font-size: var(--text-sm); color: var(--color-muted); }
 @media (max-width: 60rem) {
-  .folio { grid-template-columns: [margin text wide] minmax(0, 1fr); }
-  .site-header__inner { min-height: 64px; padding-block: var(--space-lg) var(--space-sm); display: flex; flex-wrap: wrap; justify-content: space-between; }
-  .site-footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); }
-  .home { min-height: 0; align-content: start; row-gap: var(--space-2xl); padding-block: var(--space-xl); }
-  .site-footer__inner > nav { border-top: 0; }
-  .site-footer__inner { border-top: var(--rule-hair) solid var(--color-rule); }
-  .home-intro h1, .home-intro .lead { grid-row: auto; }
-  .home-intro .lead { margin-top: var(--space-sm); }
-  .post-index > h2 { padding-top: 0; padding-bottom: var(--space-md); }
-  .post-meta, .post-heading h1 { grid-row: auto; }
-  .post-tags { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); }
-  .prose > h2 { grid-row-end: auto; margin-top: var(--space-2xl); }
-  .prose > h2 + * { margin-top: var(--space-md); }
+  .home-intro { padding-block: var(--space-xl); }
+  .post-list li:has(img) { grid-template-columns: minmax(0, 1fr); }
+  .post-list li { padding-block: var(--space-lg); }
+  .site-header__inner { min-height: 64px; }
 }
 
+.post { padding-top: var(--space-2xl); }
+.post-heading, .post-body, .prose { max-width: 43rem; margin-inline: auto; }
+.post-heading { display: grid; gap: var(--space-lg); margin-bottom: var(--space-xl); }
+.post-heading:has(img) {
+  max-width: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  column-gap: var(--gap-columns);
+  padding-bottom: var(--space-2xl);
+  border-bottom: 1px solid var(--color-rule);
+}
+.post-heading h1 { font-size: var(--text-display-s); line-height: 1.05; }
+.post-cover { grid-column: 2; grid-row: 1 / 3; }
+.post-meta { display: grid; gap: var(--space-xs); align-self: start; grid-row: 2; }
+.post-meta + h1 { align-self: end; }
+.post-tags { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); color: var(--color-muted); }
+.post-body { max-width: 54rem; }
+.post-back { margin-top: var(--space-xl); margin-left: max(0px, (100% - 43rem) / 2); }
+.prose { font-size: 1.25rem; line-height: 1.65; }
+.prose > * { margin-block: 0; }
+.prose > * + * { margin-top: 1.1em; }
+.prose > h2 { font-size: var(--text-section); line-height: 1.1; }
+.prose > h2:not(:first-child) { margin-top: var(--space-2xl); }
+.prose strong { font-weight: 600; }
+.prose ul, .prose ol { padding-left: 1.1em; }
+.prose li + li { margin-top: 0.3em; }
+.prose li::marker { color: var(--color-accent-2); }
+.prose hr { margin-block: var(--space-xl); border: 0; border-top: 1px solid var(--color-rule); }
+.prose pre { overflow-x: auto; padding: var(--space-md); background: var(--color-paper-2); font-family: var(--font-outlier); font-size: var(--text-sm); }
+.process-article { display: grid; grid-template-columns: minmax(0, 1fr) [text] minmax(0, 43rem) minmax(0, 1fr); max-width: none; }
+.process-article > * { grid-column: text; min-width: 0; }
+
+@media (max-width: 60rem) {
+  .post { padding-top: var(--space-xl); }
+  .post-heading:has(img) { grid-template-columns: minmax(0, 1fr); max-width: 43rem; padding-bottom: var(--space-lg); }
+  .post-cover { grid-column: 1; grid-row: 3; }
+  .site-footer { margin-top: var(--space-2xl); }
+}
 @media (max-width: 40rem) {
-  .prose { font-size: 1.0625rem; }
-  .post-heading { padding-bottom: var(--space-xl); }
+  .home-intro h1 { font-size: 14vw; }
+  .prose, .post-list p { font-size: 1.125rem; }
 }

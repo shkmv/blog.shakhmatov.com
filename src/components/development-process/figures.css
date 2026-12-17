@@ -1,13 +1,12 @@
-/* Hallmark · shape: Margins and intervals · genre: editorial · theme: custom · redesign: full · job: listen · idea: "the page is held by its margin; figures are the only things allowed past the measure" · vibe: "quiet indigo ink, wide intervals, one vermilion mark"
- * paper: oklch(96.5% 0.004 230) · accent: oklch(57% 0.19 33) · display: Spectral 300 · body: Spectral 400 · hero: the title over the cover, its date in the margin · nav: on the page grid · footer: colophon · imagery: none, the article's own diagrams · signature: section heads in the left margin
+/* Hallmark · shape: Index-First · genre: editorial · theme: brand · redesign: full · job: listen
+ * paper: oklch(96.5% 0.004 230) · accent: oklch(57% 0.19 33) · display: Spectral 400 · body: Spectral 400 · hero: masthead and illustrated index (/), split title and cover (posts), short letter (/cv/) · nav: edge-aligned · footer: ruled colophon · imagery: original article cover · signature: branching routes opposite the three questions
  * axes: light/roman-serif/chromatic-red · posture: full palette · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V5 · weakest: S, the figures take the page's indigo and one vermilion series; tokens come from src/styles/tokens.css through the page */
-
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: H, give the lead article its own spread below the name */
 .process-article > h2:first-child { margin-top: 0; text-wrap: balance; }
 
 /* the metrics table, printed on the sheet */
 .process-article > table {
-  grid-column: text / -1;
+  grid-column: 1 / -1;
   width: 100%;
   max-width: 54rem;
   border-collapse: collapse;
@@ -27,7 +26,7 @@
 
 /* every figure is a printed sheet */
 .process-article > .process-figure {
-  grid-column: text / -1;
+  grid-column: 1 / -1;
   max-width: 54rem;
   margin-block: var(--space-2xl);
   margin-inline: 0;

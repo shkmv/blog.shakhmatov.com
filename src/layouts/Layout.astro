@@ -42,13 +42,14 @@ const path = Astro.url.pathname;
       </Fragment>
     )}
     <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <slot name="head" />
   </head>
   <body>
     <a class="skip" href="#main">Перейти к тексту</a>
     <header class="site-header">
       <div class="container folio site-header__inner">
-        <a class="site-name" href="/">blog.shakhmatov.com</a>
+        <a class="site-name" href="/"><img src="/ink.svg" width="32" height="32" alt="" />blog.shakhmatov.com</a>
         <nav class="site-nav" aria-label="Основная навигация">
           <a href="/#posts">Записи</a>
           <a href="/cv/" aria-current={path === '/cv/' ? 'page' : undefined}>CV</a>
