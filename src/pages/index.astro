@@ -1,6 +1,5 @@
 ---
 import { getCollection } from 'astro:content';
-import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 
 const posts = await getCollection('posts', ({ data }) => !data.draft);
@@ -9,27 +8,17 @@ const dateFormat = new Intl.DateTimeFormat('ru', { dateStyle: 'long', timeZone: 
 ---
 
 <Layout description="Личные заметки и статьи Шахматова.">
-  <div class="home home-hero folio container">
-    <div class="home-intro">
-      <h1>A.Shakhmatov</h1>
-      <p class="lead">Личные заметки и статьи.</p>
-    </div>
-    <section id="posts" class="post-index" aria-labelledby="posts-title">
-      <h2 id="posts-title">Записи</h2>
-      {posts.length === 0 ? <p>Записей пока нет.</p> : (
+  <div class="home container">
+    <h1 class="visually-hidden">A.Shakhmatov</h1>
+    <p class="home-lead">Личные заметки и статьи</p>
+    <section id="posts" aria-label="Записи">
+      {posts.length === 0 ? <p class="home-lead">Записей пока нет.</p> : (
         <ul class="post-list">
           {posts.map(({ id, data }) => (
             <li>
-              <div>
-                <time datetime={data.date.toISOString().slice(0, 10)}>{dateFormat.format(data.date)}</time>
-                <h3><a href={`/posts/${id}/`}>{data.title}</a></h3>
-                <p>{data.description}</p>
-              </div>
-              {data.cover ? (
-                <Image src={data.cover} width={1200} alt="" loading="eager" />
-              ) : id === 'development-process-with-ai' && (
-                <img src="/articles/development-process-with-ai/article-cover.svg" width="1600" height="900" alt="" />
-              )}
+              <time datetime={data.date.toISOString().slice(0, 10)}>{dateFormat.format(data.date)}</time>
+              <h2><a href={`/posts/${id}/`}>{data.title}</a></h2>
+              <p>{data.description}</p>
             </li>
           ))}
         </ul>

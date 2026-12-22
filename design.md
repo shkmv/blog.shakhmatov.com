@@ -4,9 +4,10 @@ The blog shares one editorial system across the index, articles and CV.
 
 ## System
 
-- The index pairs a Spectral masthead with a chronological list. Illustrated entries pair the headline with their own cover.
-- Articles pair title and cover above a centered reading column. Figures and tables can extend to 54rem. Keep short pages as simple letters.
-- Use cool paper, indigo type and vermilion for emphasis. Preserve the colors of the original diagrams.
+- Book-like and quiet: one centred column with left-aligned text, warm paper, near-black ink, lots of air.
+- The Shakhmatov family mark (`public/ink.svg`) heads every page and closes it. It always stays.
+- The index is a plain list of date, title and description, without covers or rules.
+- Vermilion appears only on hover, focus and in diagrams. Preserve the colors of the original diagrams.
 
 ## Tokens
 
@@ -14,9 +15,9 @@ The blog shares one editorial system across the index, articles and CV.
 
 ```css
 :root {
-  --color-paper: oklch(96.5% 0.004 230); --color-paper-2: oklch(93.5% 0.007 235); --color-paper-3: oklch(90% 0.009 240);
-  --color-ink: oklch(31% 0.075 265); --color-ink-2: oklch(36% 0.06 265); --color-muted: oklch(49% 0.03 262);
-  --color-rule: oklch(84% 0.012 250); --color-rule-2: oklch(31% 0.075 265);
+  --color-paper: oklch(98.5% 0.004 90); --color-paper-2: oklch(95.5% 0.007 85); --color-paper-3: oklch(92% 0.009 85);
+  --color-ink: oklch(27% 0.012 260); --color-ink-2: oklch(34% 0.012 260); --color-muted: oklch(50% 0.01 80);
+  --color-rule: oklch(88% 0.008 85); --color-rule-2: oklch(27% 0.012 260);
   --color-accent: oklch(57% 0.19 33); --color-accent-2: oklch(49% 0.17 33); --color-accent-ink: oklch(97% 0.004 230); --color-focus: oklch(55% 0.2 33);
   --color-sheet: var(--color-paper-2);
   --font-display: "Spectral", ui-serif, Georgia, serif; --font-body: "Spectral", ui-serif, Georgia, serif; --font-outlier: "JetBrains Mono", ui-monospace, monospace;

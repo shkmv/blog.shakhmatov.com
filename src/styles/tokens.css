@@ -8,9 +8,9 @@
   --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
   --container: 1344px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(96.5% 0.004 230); --color-paper-2: oklch(93.5% 0.007 235); --color-paper-3: oklch(90% 0.009 240);
-  --color-ink: oklch(31% 0.075 265); --color-ink-2: oklch(36% 0.06 265); --color-muted: oklch(49% 0.03 262);
-  --color-rule: oklch(84% 0.012 250); --color-rule-2: oklch(31% 0.075 265);
+  --color-paper: oklch(98.5% 0.004 90); --color-paper-2: oklch(95.5% 0.007 85); --color-paper-3: oklch(92% 0.009 85);
+  --color-ink: oklch(27% 0.012 260); --color-ink-2: oklch(34% 0.012 260); --color-muted: oklch(50% 0.01 80);
+  --color-rule: oklch(88% 0.008 85); --color-rule-2: oklch(27% 0.012 260);
   --color-accent: oklch(57% 0.19 33); --color-accent-2: oklch(49% 0.17 33); --color-accent-ink: oklch(97% 0.004 230); --color-focus: oklch(55% 0.2 33);
   --color-sheet: var(--color-paper-2);
   --font-display: "Spectral", ui-serif, Georgia, serif; --font-body: "Spectral", ui-serif, Georgia, serif; --font-outlier: "JetBrains Mono", ui-monospace, monospace;

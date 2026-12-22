@@ -47,26 +47,18 @@ const path = Astro.url.pathname;
   </head>
   <body>
     <a class="skip" href="#main">Перейти к тексту</a>
-    <header class="site-header">
-      <div class="container folio site-header__inner">
-        <a class="site-name" href="/"><img src="/ink.svg" width="32" height="32" alt="" />blog.shakhmatov.com</a>
-        <nav class="site-nav" aria-label="Основная навигация">
-          <a href="/#posts">Записи</a>
-          <a href="/cv/" aria-current={path === '/cv/' ? 'page' : undefined}>CV</a>
-        </nav>
-      </div>
+    <header class="site-header container">
+      <a class="site-name" href="/"><img src="/ink.svg" width="72" height="72" alt="" />A.Shakhmatov</a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="/#posts">Записи</a>
+        <a href="/cv/" aria-current={path === '/cv/' ? 'page' : undefined}>CV</a>
+      </nav>
     </header>
     <main id="main">
       <slot />
     </main>
-    <footer class="site-footer">
-      <div class="container folio site-footer__inner">
-        <a class="site-name" href="/">blog.shakhmatov.com</a>
-        <nav class="site-nav" aria-label="Ссылки в подвале">
-          <a href="/#posts">Записи</a>
-          <a href="/cv/">CV</a>
-        </nav>
-      </div>
+    <footer class="site-footer container">
+      <img src="/ink.svg" width="32" height="32" alt="Герб семьи Шахматовых" />
     </footer>
   </body>
 </html>
