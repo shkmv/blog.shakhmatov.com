@@ -30,30 +30,23 @@ jobs:
           path: dist/
           if-no-files-found: error
 
-  deploy:
+  # The server is on a private network: it pulls this release on a timer.
+  publish:
     needs: build
-    if: github.ref == 'refs/heads/main' && vars.DEPLOY_HOST != ''
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    concurrency: deploy
+    concurrency: publish
+    permissions:
+      contents: write
     env:
-      HOST: ${{ vars.DEPLOY_HOST }}
-      PORT: ${{ vars.DEPLOY_PORT || '22' }}
-      TARGET: ${{ vars.DEPLOY_USER }}@${{ vars.DEPLOY_HOST }}
-      DIR: ${{ vars.DEPLOY_PATH }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/download-artifact@v8
         with:
           name: blog
           path: dist
-      - name: Upload to server
-        env:
-          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
-          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
-        run: |
-          install -m 700 -d ~/.ssh
-          (umask 077; printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy)
-          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
-          SSH="ssh -i $HOME/.ssh/id_deploy -p $PORT"
-          # --delete wipes anything not in dist/, so refuse a directory that is not already the site
-          $SSH "$TARGET" "test -f '$DIR/index.html'"
-          rsync -rlz --delete-after --delay-updates --chmod=D755,F644 -e "$SSH" dist/ "$TARGET:$DIR/"
+      - run: |
+          tar -czf blog.tar.gz -C dist .
+          gh release view site >/dev/null 2>&1 || gh release create site --title "Current build" --notes "Deployed by the blog server." --target "$GITHUB_SHA"
+          gh release upload site blog.tar.gz --clobber

@@ -23,19 +23,8 @@ Markdown хранится в `src/content/posts/`, изображения из �
 
 ## Размещение на сервере
 
-После каждого обновления `main` GitHub Actions собирает сайт и выгружает его на сервер через `rsync` по SSH (задача `deploy` в [`build.yml`](.github/workflows/build.yml)). Пока переменная `DEPLOY_HOST` не задана, выгрузка пропускается.
+После каждого обновления `main` GitHub Actions собирает сайт и кладёт архив `blog.tar.gz` в релиз `site`. Сервер раз в минуту проверяет этот архив и, если он изменился, выкладывает его (таймер `blog-pull`, роль `blog` в репозитории инфраструктуры). Секреты в GitHub не нужны.
 
-Настройки репозитория, Settings → Secrets and variables → Actions:
-
-| Имя | Тип | Значение |
-| --- | --- | --- |
-| `DEPLOY_HOST` | variable | IP или имя сервера (не домен за Cloudflare) |
-| `DEPLOY_PORT` | variable | порт SSH, по умолчанию 22 |
-| `DEPLOY_USER` | variable | пользователь с правом записи в корень сайта |
-| `DEPLOY_PATH` | variable | корень сайта; всё лишнее в нём удаляется |
-| `DEPLOY_SSH_KEY` | secret | приватный ключ без пароля, только для деплоя |
-| `DEPLOY_KNOWN_HOSTS` | secret | вывод `ssh-keyscan -p порт сервер` |
-
-На сервере нужен `rsync`.
+Проверить на сервере: `systemctl status blog-pull.timer`, `journalctl -u blog-pull`.
 
 Направьте `blog.shakhmatov.com` на сервер в DNS и настройте HTTPS. 
