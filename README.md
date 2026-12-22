@@ -23,8 +23,19 @@ Markdown хранится в `src/content/posts/`, изображения из �
 
 ## Размещение на сервере
 
-После каждого обновления `main` GitHub Actions собирает артефакт `blog`. Откройте [запуски сборки](https://github.com/shkmv/blog.shakhmatov.com/actions/workflows/build.yml), выберите успешный запуск для `main` и скачайте `blog` из раздела Artifacts. Ту же сборку можно получить локально командой `npm run build`.
+После каждого обновления `main` GitHub Actions собирает сайт и выгружает его на сервер через `rsync` по SSH (задача `deploy` в [`build.yml`](.github/workflows/build.yml)). Пока переменная `DEPLOY_HOST` не задана, выгрузка пропускается.
 
-Выгрузите содержимое артефакта или `dist/` в корень сайта на сервере. Веб-сервер должен отдавать `index.html` из каталогов, чтобы работали пути вида `/posts/about/`. На сервере достаточно веб-сервера для статических файлов.
+Настройки репозитория, Settings → Secrets and variables → Actions:
 
-Направьте `blog.shakhmatov.com` на сервер в DNS и настройте HTTPS. После публикации записи в Pages CMS загрузите на сервер свежую сборку.
+| Имя | Тип | Значение |
+| --- | --- | --- |
+| `DEPLOY_HOST` | variable | IP или имя сервера (не домен за Cloudflare) |
+| `DEPLOY_PORT` | variable | порт SSH, по умолчанию 22 |
+| `DEPLOY_USER` | variable | пользователь с правом записи в корень сайта |
+| `DEPLOY_PATH` | variable | корень сайта; всё лишнее в нём удаляется |
+| `DEPLOY_SSH_KEY` | secret | приватный ключ без пароля, только для деплоя |
+| `DEPLOY_KNOWN_HOSTS` | secret | вывод `ssh-keyscan -p порт сервер` |
+
+На сервере нужен `rsync`.
+
+Направьте `blog.shakhmatov.com` на сервер в DNS и настройте HTTPS. 
